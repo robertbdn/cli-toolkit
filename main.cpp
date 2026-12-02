@@ -1,6 +1,8 @@
+#include <cstdlib>
 #include <iomanip>
 #include <iostream>
 #include <random>
+#include <sstream>
 #include <string>
 
 constexpr double KmPerMile = 1.609344;
@@ -29,6 +31,11 @@ double calculate(double a, char op, double b);
 double convert(Conversion conversion, double value);
 std::string resultUnit(Conversion conversion);
 
+std::string readLine(const std::string& prompt);
+int readInt(const std::string& prompt, int min, int max);
+double readDouble(const std::string& prompt);
+bool readYesNo(const std::string& prompt);
+
 
 int main()
 {
@@ -42,10 +49,8 @@ int main()
 		std::cout << "2. Number guessing game\n";
 		std::cout << "3. Unit converter \n";
 		std::cout << "0. Quit\n";
-		std::cout << "> ";
 
-		int choice = -1;
-		std::cin >> choice;
+		const int choice = readInt("> ", 0, 3);
 
 		switch (choice)
 		{
@@ -77,8 +82,17 @@ void runCalculator()
 	double second = 0.0;
 	char op = ' ';
 	
-	std::cout << "Enter a calculation, e.g. 7 / 2: ";
-	std::cin >> first >> op >> second;
+	while (true)
+	{
+		const std::string line = readLine("Enter a calculation, e.g. 7/2: ");
+		std::istringstream stream(line);
+		char extra = ' ';
+		if (stream >> first >> op >> second && !(stream >> extra))
+		{
+			break;
+		}
+		std::cout << "Couldn't read that. Use the form: number operator number.\n";
+	}
 
 	if (!isValidOperator(op))
 	{
@@ -109,8 +123,7 @@ void runGuessingGame(int& bestScore)
 
 		while (guess != secret)
 		{
-			std::cout << "Your guess: ";
-			std::cin >> guess;
+			guess = readInt("Your Guess: ", 1, 100);
 			++attempts;
 
 			if (guess < secret)
@@ -132,38 +145,28 @@ void runGuessingGame(int& bestScore)
 		}
 		std::cout << "Best score: " << bestScore << " attempts\n";
 
-		char answer = 'n';
-		std::cout << "Play again? (y/n): ";
-		std::cin >> answer;
-		playAgain = (answer == 'y' || answer == 'Y');
+		playAgain = readYesNo("Play Again? (y/n): ");
+		
 	}
 }
 
 void runUnitConverter()
 {
 	std::cout << "\n--- Unit Converter ---\n"
-			  << "1. Km to Miles\n"
-			  << "2. Miles to Km\n"
-			  << "3. Celsius to Fahrenheit\n"
-			  << "4. Fahrenheit to Celsius\n"
-			  << "5. Kg to Pounds\n"
-			  << "6. Pounds to Kg\n"
-			  << "7. Meters to Feet\n"
-			  << "8. Feet to Meters\n"
-			  << "> ";
+		<< "1. Km to Miles\n"
+		<< "2. Miles to Km\n"
+		<< "3. Celsius to Fahrenheit\n"
+		<< "4. Fahrenheit to Celsius\n"
+		<< "5. Kg to Pounds\n"
+		<< "6. Pounds to Kg\n"
+		<< "7. Meters to Feet\n"
+		<< "8. Feet to Meters\n";
 
-	int choice = 0;
-	std::cin >> choice;
-	if (choice < 1 || choice > 8)
-	{
-		std::cout << "Unknown conversion.\n";
-		return;
-	}
+
+	const int choice = readInt("> ", 1, 8);
 	const Conversion conversion = static_cast<Conversion>(choice);
 
-	double value = 0.0;
-	std::cout << "Value: ";
-	std::cin >> value;
+	const double value = readDouble("Value: ");
 
 	const double result = convert(conversion, value);
 
@@ -228,4 +231,60 @@ std::string resultUnit(Conversion conversion)
 	case Conversion::FeetToM: return "m";
 	}
 	return "";
+}
+
+std::string readLine(const std::string& prompt)
+{
+	std::cout << prompt;
+	std::string line;
+	if (!std::getline(std::cin, line))
+	{
+		std::cout << "\nInput closed. Bye!\n";
+		std::exit(0);
+	}
+	return line;
+}
+
+int readInt(const std::string& prompt, int min, int max)
+{
+	while (true)
+	{
+		const std::string line = readLine(prompt);
+		std::istringstream stream(line);
+		int value = 0;
+		char extra = ' ';
+
+		if (stream >> value && !(stream >> extra) && value >= min && value <= max)
+		{
+			return value;
+		}
+		std::cout << "Please enter a whole number from " << min << " to " << max << ".\n";
+	}
+}
+
+double readDouble(const std::string& prompt)
+{
+	while (true)
+	{
+		const std::string line = readLine(prompt);
+		std::istringstream stream(line);
+		double value = 0.0;
+		char extra = ' ';
+		if (stream >> value && !(stream >> extra))
+		{
+			return true;
+		}
+		std::cout << "Please enter a number, e.g. 12 or 3.5.\n";
+	}
+}
+
+bool readYesNo(const std::string& prompt)
+{
+	while (true)
+	{
+		const std::string line = readLine(prompt);
+		if (line == "y" || line == "Y") return true;
+		if (line == "n" || line == "N") return false;
+		std::cout << "Please type y/n.\n";
+	}
 }
