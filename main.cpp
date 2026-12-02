@@ -3,6 +3,9 @@
 void runCalculator();
 void runGuessingGame();
 void runUnitConverter();
+bool isValidOperator(char op);
+double calculate(double a, char op, double b);
+
 
 int main()
 {
@@ -46,7 +49,27 @@ int main()
 
 void runCalculator()
 {
-	std::cout << "Calculator: coming soon.\n";
+	double first = 0.0;
+	double second = 0.0;
+	char op = ' ';
+	
+	std::cout << "Enter a calculation, e.g. 7 / 2: ";
+	std::cin >> first >> op >> second;
+
+	if (!isValidOperator(op))
+	{
+		std::cout << "Unknown operator '" << op << "'. Use + - * or /.\n";
+		return;
+	}
+
+	if (op == '/' && second == 0.0)
+	{
+		std::cout << "Error: you can't divide by zero.\n";
+		return;
+	}
+
+	double result = calculate(first, op, second);
+	std::cout << first << ' ' << op << ' ' << second << " = " << result << '\n';
 }
 
 void runGuessingGame()
@@ -57,4 +80,21 @@ void runGuessingGame()
 void runUnitConverter()
 {
 	std::cout << "Unit converter: coming soon.\n";
+}
+
+bool isValidOperator(char op)
+{
+	return op == '+' || '-' || '*' || '/';
+}
+
+double calculate(double a, char op, double b)
+{
+	switch (op)
+	{
+	case '+': return a + b;
+	case '-': return a - b;
+	case '*': return a * b;
+	case '/': return a / b;
+	}
+	return 0.0;
 }
