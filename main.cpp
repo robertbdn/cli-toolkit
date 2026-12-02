@@ -15,7 +15,8 @@ enum class Conversion
 	FahrenheitToCelsius,    //...
 	KgToPounds,
 	PoundsToKg,
-	MToFeet
+	MToFeet,
+	FeetToM
 };
 
 void runCalculator();
@@ -148,11 +149,12 @@ void runUnitConverter()
 			  << "5. Kg to Pounds\n"
 			  << "6. Pounds to Kg\n"
 			  << "7. Meters to Feet\n"
+			  << "8. Feet to Meters\n"
 			  << "> ";
 
 	int choice = 0;
 	std::cin >> choice;
-	if (choice < 1 || choice > 7)
+	if (choice < 1 || choice > 8)
 	{
 		std::cout << "Unknown conversion.\n";
 		return;
@@ -207,6 +209,7 @@ double convert(Conversion conversion, double value)
 	case Conversion::KgToPounds: return value * PoundsPerKg;
 	case Conversion::PoundsToKg: return value / PoundsPerKg;
 	case Conversion::MToFeet: return value / MPerFeet;
+	case Conversion::FeetToM: return value * MPerFeet;
 	}
 	return 0.0;
 }
@@ -222,6 +225,7 @@ std::string resultUnit(Conversion conversion)
 	case Conversion::KgToPounds: return "lb";
 	case Conversion::PoundsToKg: return "kg";
 	case Conversion::MToFeet: return "ft";
+	case Conversion::FeetToM: return "m";
 	}
 	return "";
 }
