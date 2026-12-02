@@ -1,7 +1,9 @@
 #include <iostream>
+#include <random>
 
 void runCalculator();
-void runGuessingGame();
+void runGuessingGame(int& bestScore);
+int randomNumber(int min, int max);
 void runUnitConverter();
 bool isValidOperator(char op);
 double calculate(double a, char op, double b);
@@ -10,6 +12,7 @@ double calculate(double a, char op, double b);
 int main()
 {
 	bool running = true;
+	int bestScore = 0;
 
 	while (running)
 	{
@@ -29,7 +32,7 @@ int main()
 			runCalculator();
 			break;
 		case 2: 
-			runGuessingGame();
+			runGuessingGame(bestScore);
 			break;
 		case 3:
 			runUnitConverter();
@@ -72,9 +75,47 @@ void runCalculator()
 	std::cout << first << ' ' << op << ' ' << second << " = " << result << '\n';
 }
 
-void runGuessingGame()
+void runGuessingGame(int& bestScore)
 {
-	std::cout << "Guessing game: coming soon.\n";
+	bool playAgain = true;
+	while (playAgain)
+	{
+		const int secret = randomNumber(1, 100);
+		int attempts = 0;
+		int guess = 0;
+
+		std::cout << "\nI'm thinking of a number between 1 and 100.\n";
+
+		while (guess != secret)
+		{
+			std::cout << "Your guess: ";
+			std::cin >> guess;
+			++attempts;
+
+			if (guess < secret)
+			{
+				std::cout << "Higher!\n";
+			}
+			else if (guess > secret)
+			{
+				std::cout << "Lower!\n";
+			}
+		}
+
+		std::cout << "Correct! You got it in " << attempts << " attempts.\n";
+
+		if (bestScore == 0 || attempts < bestScore)
+		{
+			bestScore = attempts;
+			std::cout << "New best score!\n";
+		}
+		std::cout << "Best score: " << bestScore << " attempts\n";
+
+		char answer = 'n';
+		std::cout << "Play again? (y/n): ";
+		std::cin >> answer;
+		playAgain = (answer == 'y' || answer == 'Y');
+	}
 }
 
 void runUnitConverter()
@@ -97,4 +138,13 @@ double calculate(double a, char op, double b)
 	case '/': return a / b;
 	}
 	return 0.0;
+}
+
+int randomNumber(int min, int max)
+{
+	static std::random_device seedSource;
+	static std::mt19937  engine(seedSource());
+
+	std::uniform_int_distribution<int> distribution(min, max);
+	return distribution(engine);
 }
