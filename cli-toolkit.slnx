@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="cli-toolkit.vcxproj" />
+  <Project Path="cli-toolkit.vcxproj" Id="35f48c76-151a-4634-b5a5-afa19033d2f4" />
 </Solution>
