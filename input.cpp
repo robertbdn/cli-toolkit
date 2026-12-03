@@ -45,7 +45,7 @@ namespace toolkit
 			char extra = ' ';
 			if (stream >> value && !(stream >> extra))
 			{
-				return true;
+				return value;
 			}
 			std::cout << "Please enter a number, e.g. 12 or 3.5.\n";
 		}
