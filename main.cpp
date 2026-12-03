@@ -26,7 +26,7 @@ int main()
 		case 1:
 			toolkit::runCalculator();
 			break;
-		case 2: 
+		case 2:
 			toolkit::runGuessingGame(bestScore);
 			break;
 		case 3:
