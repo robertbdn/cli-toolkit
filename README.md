@@ -1,4 +1,4 @@
-\# CLI Toolkit
+# CLI Toolkit
 
 
 
@@ -6,39 +6,39 @@ A command-line toolkit written in modern C++ (C++20): a calculator, a number gue
 
 
 
-!\[CLI Toolkit running](docs/screenshot.png)
+![CLI Toolkit running](docs/screenshot.png)
 
 
 
-\## Features
+## Features
 
-\- \*\*Calculator:\*\* `+ - \* /` on decimal numbers, typed as one line (e.g. `7 / 2`), with clear errors for unknown operators and division by zero
+- **Calculator:** `+ - * /` on decimal numbers, typed as one line (e.g. `7 / 2`), with clear errors for unknown operators and division by zero
 
-\- \*\*Number guessing game:\*\* random number from 1 to 100, higher/lower hints, attempt counter and a best score kept between rounds
+- **Number guessing game:** random number from 1 to 100, higher/lower hints, attempt counter and a best score kept between rounds
 
-\- \*\*Unit converter:\*\* 8 conversions (km/miles, °C/°F, kg/lb, m/ft) in both directions, shown with 2 decimals
+- **Unit converter:** 8 conversions (km/miles, °C/°F, kg/lb, m/ft) in both directions, shown with 2 decimals
 
-\- \*\*Input that never breaks:\*\* letters, empty lines, trailing junk and out-of-range numbers are rejected with a friendly message at every prompt
-
-
-
-\## Download
-
-Get `cli-toolkit.exe` from the \[latest release](../../releases/latest). Windows, no installation needed.
+- **Input that never breaks:** letters, empty lines, trailing junk and out-of-range numbers are rejected with a friendly message at every prompt
 
 
 
-\## Building from source
+## Download
+
+Get `cli-toolkit.exe` from the [latest release](../../releases/latest). Windows, no installation needed.
+
+
+
+## Building from source
 
 Requires Visual Studio 2022 or newer with the "Desktop development with C++" workload.
 
-1\. Clone the repository and open `cli-toolkit.slnx`.
+1. Clone the repository and open `cli-toolkit.slnx`.
 
-2\. Choose \*\*Release\*\* and \*\*x64\*\*, then build with Ctrl+Shift+B.
+2. Choose **Release** and **x64**, then build with Ctrl+Shift+B.
 
 
 
-\## Project structure
+## Project structure
 
 | File | Responsibility |
 
