@@ -14,6 +14,7 @@ namespace toolkit
 		{
 			std::cout << "\nInput closed. Bye!\n";
 			std::exit(0);
+			std::exit(0);
 		}
 		return line;
 	}
